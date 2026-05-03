@@ -19,10 +19,25 @@ This project implements a deep learning system for detecting pneumonia from ches
 ## Running the Code
 
 ### 1. Training the Model
-To train the model (default is ResNet-50):
+To train the model (default is ResNet-50), you have a few options depending on your hardware:
+
+**Standard Training (Requires >8GB VRAM):**
 ```bash
 python src/train.py --data_dir data/raw --epochs 50 --batch_size 32
 ```
+
+**Memory-Safe Training (For 4GB-8GB GPUs like RTX 3050):**
+Uses gradient accumulation to maintain an effective batch size of 32 without running out of memory.
+```bash
+python src/train.py --data_dir data/raw --epochs 50 --batch_size 16 --accum_steps 2
+```
+
+**Fast Training / Fine-tuning:**
+Freezes the pretrained backbone to train ~2x faster, reducing epochs for quick evaluation.
+```bash
+python src/train.py --data_dir data/raw --epochs 5 --batch_size 16 --accum_steps 2 --freeze_backbone
+```
+
 Check `python src/train.py --help` for more arguments (like `--model DenseNet121`).
 
 ### 2. Evaluation
