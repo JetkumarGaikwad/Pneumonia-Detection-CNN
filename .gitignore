@@ -1,0 +1,31 @@
+# Virtual Environments
+venv/
+env/
+.env
+
+# Python Bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Datasets (Do NOT upload the large raw images or CSVs)
+data/
+*.csv
+
+# Saved Models (Checkpoint files are too large for GitHub)
+models/
+*.pth
+*.pt
+
+# Evaluation Results & Plots
+results/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
